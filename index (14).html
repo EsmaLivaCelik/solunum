@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Esma Liva Çelik 7/A - Solunum Sistemi</title>
+<style>
+  :root {
+    --navy-900: #0a0f1d;
+    --navy-800: #111827;
+    --cyan-500: #06b6d4;
+    --cyan-400: #22d3ee;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+    --emerald-500: #10b981;
+    --rose-500: #f43f5e;
+    --surface: #ffffff;
+    --bg-main: #f1f5f9;
+    --text-main: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border-light: #e2e8f0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 84px;
+    overflow-x: hidden;
+  }
+
+  /* Kompakt ve Şık Mobil Üst Başlık */
+  header {
+    background: linear-gradient(135deg, #090d16 0%, #1e1b4b 55%, #0f172a 100%);
+    color: white;
+    padding: 1.4rem 1rem 1.6rem;
+    text-align: center;
+    border-bottom: 3px solid var(--cyan-500);
+    box-shadow: 0 6px 20px rgba(9, 13, 22, 0.25);
+  }
+  .badge-top {
+    display: inline-block;
+    background: rgba(6, 182, 212, 0.2);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    color: #a5f3fc;
+    padding: 0.28rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 0.55rem;
+  }
+  header h1 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin-bottom: 0.3rem;
+    background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 50%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 1rem auto;
+    padding: 0 0.85rem;
+  }
+
+  /* Sabit Alt Mobil Navigasyon Çubuğu */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem 0.4rem calc(0.5rem + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    z-index: 1000;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
+  }
+  .nav-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.45rem 0.2rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-btn .nav-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(6, 182, 212, 0.25));
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.4);
+  }
+  .nav-btn.active .nav-icon {
+    transform: scale(1.1);
+  }
+
+  .section {
+    display: none;
+    background: var(--surface);
+    padding: 1.25rem 1.1rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border-light);
+    animation: fadeIn 0.25s ease;
+  }
+  .section.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin-bottom: 1.1rem;
+    border-bottom: 1.5px solid #f1f5f9;
+    padding-bottom: 0.75rem;
+  }
+  .section-header h2 {
+    color: var(--navy-900);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+  .section-header h2 span {
+    color: var(--indigo-600);
+  }
+  .intro-text {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  /* BÖLÜM 1: Yatay Kaydırılabilir Organ Seçici */
+  .organ-scroll-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.55rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .organ-scroll-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+  .organ-chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.95rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: var(--text-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 44px;
+  }
+  .organ-chip.active {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    border-color: var(--indigo-600);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(49, 46, 129, 0.25);
+  }
+  .step-badge {
+    background: linear-gradient(135deg, var(--cyan-500), var(--indigo-500));
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .organ-chip.active .step-badge {
+    background: var(--cyan-400);
+    color: var(--navy-900);
+  }
+
+  .organ-detail-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1.5px solid #c7d2fe;
+    border-top: 5px solid var(--indigo-600);
+    border-radius: 18px;
+    padding: 1.25rem;
+  }
+  .organ-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.7rem;
+  }
+  .organ-tag {
+    background: linear-gradient(90deg, #e0e7ff, #cffafe);
+    color: #3730a3;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+  .mini-arrows {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .mini-arrow-btn {
+    background: #eef2ff;
+    color: var(--indigo-600);
+    border: 1px solid #c7d2fe;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-arrow-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .organ-detail-card h3 {
+    color: var(--navy-900);
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+  }
+  .organ-subtitle {
+    font-weight: 700;
+    color: #0284c7;
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1.5px dashed #cbd5e1;
+  }
+  .organ-detail-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .organ-detail-card li {
+    position: relative;
+    padding-left: 1.35rem;
+    color: var(--text-body);
+    font-size: 0.92rem;
+  }
+  .organ-detail-card li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--indigo-600);
+    font-size: 0.85rem;
+  }
+
+  /* BÖLÜM 2: Soluk Alıp Verme Mobil Düzen */
+  .sim-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1.2rem;
+  }
+  .sim-btn {
+    padding: 0.85rem 0.6rem;
+    font-size: 0.92rem;
+    font-weight: 800;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    cursor: pointer;
+    background: #f8fafc;
+    color: var(--text-body);
+    min-height: 48px;
+    transition: all 0.2s;
+  }
+  .sim-btn.active-inhale {
+    background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 6px 14px rgba(6, 182, 212, 0.3);
+  }
+  .sim-btn.active-exhale {
+    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 6px 14px rgba(244, 63, 94, 0.3);
+  }
+  .svg-box {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    border: 2px solid #334155;
+    border-radius: 18px;
+    padding: 1rem;
+    text-align: center;
+    margin-bottom: 1.1rem;
+  }
+  .lung-shape {
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+  .inhale .lung-shape {
+    transform: scale(1.13);
+  }
+  .exhale .lung-shape {
+    transform: scale(0.90);
+  }
+  .air-arrows {
+    transition: opacity 0.35s ease;
+  }
+  .breath-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .breath-item-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-left: 4px solid var(--indigo-600);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+  }
+  .breath-item-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--indigo-600);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .breath-item-desc {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  /* BÖLÜM 3: Solunum Sağlığı Mobil Kartlar */
+  .health-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .health-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-left: 5px solid var(--indigo-600);
+    border-radius: 14px;
+    padding: 1.1rem;
+  }
+  .health-card:nth-child(2n) {
+    border-left-color: var(--cyan-500);
+  }
+  .health-card:nth-child(3n) {
+    border-left-color: var(--emerald-500);
+  }
+  .health-card h3 {
+    color: var(--navy-900);
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+  .health-card p {
+    color: var(--text-body);
+    font-size: 0.9rem;
+  }
+  .warning-box {
+    margin-top: 1.2rem;
+    background: linear-gradient(135deg, #4c0519 0%, #881337 100%);
+    border-left: 5px solid #fb7185;
+    padding: 1.2rem;
+    border-radius: 14px;
+    color: #ffe4e6;
+  }
+  .warning-box h4 {
+    font-size: 1.02rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    color: #ffffff;
+  }
+  .warning-box p {
+    font-size: 0.89rem;
+  }
+  .warning-box strong {
+    color: #fda4af;
+  }
+  footer {
+    text-align: center;
+    padding: 1.2rem 1rem 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge-top">Esma Liva Çelik 7/A</div>
+  <h1>Solunum Sistemi</h1>
+  <p>Etkileşimli Mobil Konu Anlatımı</p>
+</header>
+
+<div class="container">
+  <!-- BÖLÜM 1 -->
+  <section id="tab1" class="section active">
+    <div class="section-header">
+      <h2>Yapı ve <span>Organlar</span></h2>
+      <p class="intro-text">Havanın izlediği yolu sırasıyla seçerek organların detaylı görevlerini incele:</p>
+    </div>
+    
+    <div class="organ-scroll-wrapper" id="organList"></div>
+    <div class="organ-detail-card" id="organDetail"></div>
+  </section>
+
+  <!-- BÖLÜM 2 -->
+  <section id="tab2" class="section">
+    <div class="section-header">
+      <h2>Soluk Alıp Verme <span>Mekanizması</span></h2>
+      <p class="intro-text">Butonlara dokunarak göğüs kafesi ve diyafram hareketlerini gözlemle:</p>
+    </div>
+    
+    <div class="sim-controls">
+      <button class="sim-btn active-inhale" id="btnInhale" onclick="setBreath('inhale')">Soluk Alma</button>
+      <button class="sim-btn" id="btnExhale" onclick="setBreath('exhale')">Soluk Verme</button>
+    </div>
+
+    <div class="svg-box inhale" id="breathSvgContainer">
+      <svg viewBox="0 0 280 265" width="235" height="225">
+        <defs>
+          <linearGradient id="lungGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fb7185"/>
+            <stop offset="100%" stop-color="#e11d48"/>
+          </linearGradient>
+          <linearGradient id="tracheaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="50%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </linearGradient>
+        </defs>
+        <!-- Hava Akış Okları -->
+        <g id="arrowsIn" class="air-arrows" opacity="1">
+          <path d="M140 6 L140 28 M133 21 L140 29 L147 21" stroke="#22d3ee" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="192" y="22" font-size="11.5" font-weight="bold" fill="#22d3ee">Hava Girer</text>
+        </g>
+        <g id="arrowsOut" class="air-arrows" opacity="0">
+          <path d="M140 29 L140 6 M133 14 L140 6 L147 14" stroke="#fda4af" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="195" y="22" font-size="11.5" font-weight="bold" fill="#fda4af">Hava Çıkar</text>
+        </g>
+
+        <!-- Soluk Borusu ve Bronşlar -->
+        <rect x="131" y="34" width="18" height="52" rx="5" fill="url(#tracheaGrad)"/>
+        <path d="M140 84 L108 106 M140 84 L172 106" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>
+
+        <!-- Akciğerler -->
+        <g class="lung-shape">
+          <path d="M126 90 C88 90, 56 128, 62 184 C65 202, 100 202, 126 191 Z" fill="url(#lungGrad)" stroke="#fda4af" stroke-width="2"/>
+          <path d="M154 90 C192 90, 224 128, 218 184 C215 202, 180 202, 154 191 Z" fill="url(#lungGrad)" stroke="#fda4af" stroke-width="2"/>
+        </g>
+
+        <!-- Diyafram Kası -->
+        <path id="diaphragmSvg" d="M 48 218 Q 140 222 232 218" fill="none" stroke="#22d3ee" stroke-width="9" stroke-linecap="round"/>
+        <text x="140" y="250" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#e0f2fe" id="diaphragmLabel">Diyafram: Kasılır ve Düzleşir</text>
+      </svg>
+    </div>
+
+    <div class="breath-cards" id="breathCards"></div>
+  </section>
+
+  <!-- BÖLÜM 3 -->
+  <section id="tab3" class="section">
+    <div class="section-header">
+      <h2>Solunum Sisteminin <span>Sağlığı</span></h2>
+      <p class="intro-text">Solunum organlarımızı korumak için günlük yaşamda dikkat etmemiz gereken kurallar:</p>
+    </div>
+    
+    <div class="health-list">
+      <div class="health-card">
+        <h3>1. Burundan Nefes Alma Alışkanlığı</h3>
+        <p>Burun içerisindeki kıllar ve mukus tabakası havadaki tozları ve mikropları süzer; kılcal damarlar ise soğuk havayı vücut sıcaklığına getirir. Ağızdan nefes alındığında hava temizlenmeden ve ısınmadan doğrudan boğaza ulaştığı için enfeksiyon riski artar.</p>
+      </div>
+      <div class="health-card">
+        <h3>2. Ortam Havalandırması ve Temiz Hava</h3>
+        <p>Sınıflar, evler ve kalabalık kapalı ortamlar düzenli olarak havalandırılmalı; oksijen oranı yüksek tutulmalıdır. Egzoz dumanı, sanayi atıkları, aşırı toz ve kimyasal buharların bulunduğu kirli ortamlardan uzak durulmalıdır.</p>
+      </div>
+      <div class="health-card">
+        <h3>3. Düzenli Egzersiz ve Doğru Duruş</h3>
+        <p>Açık havada yapılan düzenli yürüyüş, koşu ve yüzme gibi sporlar diyafram ve kaburga kaslarını güçlendirerek akciğerlerin hava alma kapasitesini artırır. Dik oturmak ve dik yürümek göğüs kafesinin rahat genişlemesini sağlar.</p>
+      </div>
+      <div class="health-card">
+        <h3>4. Bulaşıcı Hastalıklardan Korunma</h3>
+        <p>Grip, nezle, bronşit, zatürre ve verem gibi solunum yoluyla bulaşan hastalıklara karşı el hijyenine dikkat edilmeli, hasta kişilerle yakın temastan kaçınılmalı, mevsim koşullarına uygun giyinilmeli ve dengeli beslenilmelidir.</p>
+      </div>
+      <div class="health-card">
+        <h3>5. Zararlı Maddeler ve Hava Kirliliği</h3>
+        <p>Evlerde kullanılan çamaşır suyu, tuz ruhu gibi keskin kokulu temizlik maddelerinin doğrudan solunması solunum yollarını tahriş eder. Bu tür maddeler kullanılırken ortam mutlaka havalandırılmalıdır.</p>
+      </div>
+      <div class="health-card">
+        <h3>6. Yeşilay ve Toplumsal Bilinç</h3>
+        <p>Bağımlılık yapıcı zararlı maddelere karşı toplumu bilinçlendiren <strong>Yeşilay</strong>'ın çalışmaları takip edilmeli; sağlıklı yaşam alışkanlıkları erken yaşta kazanılmalıdır.</p>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <h4>Tütün Ürünleri ve Pasif İçiciliğin Zararları</h4>
+      <p>Sigara, nargile ve elektronik sigara gibi tütün ürünlerinin dumanında bulunan <strong>katran, nikotin ve karbonmonoksit</strong> gibi zehirli kimyasallar soluk borusundaki titrek tüyleri felç eder ve akciğer dokusuna kalıcı hasar verir. Sigara içilen ortamlarda bulunarak dumanı solumak (<strong>pasif içicilik</strong>) de en az sigara içmek kadar solunum sistemine zarar verir; bu nedenle dumansız hava sahaları korunmalıdır.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Eğitim ve bilgilendirme amaçlı hazırlanmıştır. Tıbbi tavsiye veya teşhis için bir uzmana danışınız.</p>
+  </footer>
+</div>
+
+<!-- Sabit Alt Mobil Navigasyon -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="openTab('tab1', this)">
+    <span class="nav-icon">🫁</span>
+    <span>Organlar</span>
+  </button>
+  <button class="nav-btn" onclick="openTab('tab2', this)">
+    <span class="nav-icon">🌬️</span>
+    <span>Soluk Al-Ver</span>
+  </button>
+  <button class="nav-btn" onclick="openTab('tab3', this)">
+    <span class="nav-icon">🛡️</span>
+    <span>Sağlık</span>
+  </button>
+</nav>
+
+<script>
+  const organsData = [
+    {
+      step: 1,
+      name: "Burun",
+      role: "Havanın Vücuda Alındığı, Temizlendiği, Isıtıldığı ve Nemlendirildiği İlk Organ",
+      points: [
+        "Solunum sisteminin dış ortama açılan başlangıç organıdır ve aynı zamanda koku alma duyu organımızdır.",
+        "Burun boşluğunun iç yüzeyini kaplayan kıllar, dışarıdan alınan havadaki büyük toz parçacıklarını ve yabancı maddeleri süzerek tutar.",
+        "Burun içindeki hücreler tarafından salgılanan yapışkan sıvı (mukus), havadaki mikropları ve ince tozları hapseder; ayrıca kuru havayı nemlendirerek solunum yollarının tahriş olmasını önler.",
+        "Burun mukozasının hemen altında bulunan yoğun kılcal kan damarları, soğuk havayı vücut sıcaklığına yakın bir dereceye kadar ısıtarak akciğerlere hazır hale getirir."
+      ]
+    },
+    {
+      step: 2,
+      name: "Yutak",
+      role: "Ağız ve Burun Boşluğunu Soluk ve Yemek Borusuna Bağlayan Ortak Geçit",
+      points: [
+        "Burundan alınan temizlenmiş, ısınmış ve nemlenmiş havanın gırtlağa iletilmesini sağlayan kaslı ve zar yapılı bir geçittir.",
+        "Hem sindirim sisteminde (besinlerin yemek borusuna geçmesi) hem de solunum sisteminde (havanın gırtlağa geçmesi) görev alan ortak bir kavşak noktasıdır.",
+        "Yutkunma sırasında gırtlak kapağı (epiglottis) soluk borusunun girişini otomatik olarak kapatır; böylece yutulan lokmaların ve sıvıların soluk borusuna kaçması önlenir.",
+        "Bademcikler yutak bölgesinde yer alarak havayla gelen mikroplara karşı vücudun savunmasına yardımcı olur."
+      ]
+    },
+    {
+      step: 3,
+      name: "Gırtlak",
+      role: "Havanın Soluk Borusuna İletilmesi ve Ses Oluşum Merkezi",
+      points: [
+        "Yutak ile soluk borusu arasında yer alan, üst üste dizilmiş kıkırdak dokulardan oluşmuş kısa bir kanaldır.",
+        "Temel görevi yutaktan gelen havayı güvenli bir şekilde alt solunum yolu olan soluk borusuna aktarmaktır.",
+        "İçerisinde karşılıklı gerilmiş halde bulunan ses telleri yer alır; akciğerlerden dışarı verilen hava bu telleri titreştirerek sesin oluşmasını sağlar.",
+        "Yutkunma anında yukarı doğru hareket ederek gırtlak kapağının soluk borusunu kapatmasına yardımcı olur."
+      ]
+    },
+    {
+      step: 4,
+      name: "Soluk Borusu",
+      role: "Havanın Akciğerlere Kesintisiz Taşınmasını Sağlayan Kıkırdak Kanal",
+      points: [
+        "Gırtlaktan başlayarak göğüs boşluğuna kadar uzanan yaklaşık 10-12 cm uzunluğunda esnek bir borudur.",
+        "Yapısında üst üste dizilmiş C harfi şeklinde kıkırdak halkalar bulunur; bu halkalar soluk borusunun sürekli açık kalmasını ve büzülüp kapanmamasını sağlar.",
+        "Arka kısmının düz kas yapısında olması, hemen arkasından geçen yemek borusunun yutkunma sırasında rahatça genişlemesine olanak tanır.",
+        "İç yüzeyi mukus salgılayan zar ve yukarı doğru sürekli hareket eden mikroskobik titrek tüylerle kaplıdır. Bu tüyler, burundan kaçan toz ve mikropları mukusla birleştirip balgam halinde yutağa doğru iterek dışarı atılmasını sağlar."
+      ]
+    },
+    {
+      step: 5,
+      name: "Bronşlar ve Bronşçuklar",
+      role: "Havanın Sağ ve Sol Akciğerlerin En Uç Noktalarına Kadar Dağıtılması",
+      points: [
+        "Soluk borusu göğüs kafesi içinde akciğerlere girmeden önce sağ ve sol olmak üzere iki ana kola ayrılır; bu ana kollara bronş denir.",
+        "Bronşlar da tıpkı soluk borusu gibi kıkırdak halkalara sahiptir ve havanın sağ ve sol akciğerlere eşit şekilde yönlendirilmesini sağlar.",
+        "Akciğerlerin içine giren bronşlar, bir ağacın dalları gibi giderek incelen binlerce küçük yan kola ayrılır; bu ince dallara bronşçuk adı verilir.",
+        "Bronşçukların yapısında kıkırdak halkalar bulunmaz; düz kaslardan oluşurlar ve havayı akciğer dokusunun en derin noktalarına kadar ulaştırırlar."
+      ]
+    },
+    {
+      step: 6,
+      name: "Akciğerler",
+      role: "Göğüs Kafesi İçinde Yer Alan Temel Solunum Organı",
+      points: [
+        "Göğüs boşluğunda yer alan, kalbin sağında ve solunda bulunan, süngerimsi ve esnek yapıya sahip iki temel organdır.",
+        "Sağ akciğer 3 parçadan (loptan), kalbe yer açmak için biraz daha küçük olan sol akciğer ise 2 parçadan (loptan) oluşur.",
+        "Akciğerlerin dış yüzeyi 'plevra' adı verilen çift katlı kaygan ve sağlam bir zarla çevrilidir; bu zar soluk alıp verme sırasında akciğerlerin kaburgalara sürtünerek zarar görmesini engeller.",
+        "Kendi başlarına kasılıp gevşeme yetenekleri yoktur; altlarında bulunan diyafram kası ve kaburga kaslarının hareketiyle pasif olarak genişleyip daralırlar."
+      ]
+    }
+  ];
+
+  let currentOrganIdx = 0;
+
+  function renderOrgans() {
+    const listEl = document.getElementById("organList");
+    listEl.innerHTML = "";
+    organsData.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.className = "organ-chip" + (index === 0 ? " active" : "");
+      btn.innerHTML = `<span class="step-badge">${item.step}</span> <span>${item.name}</span>`;
+      btn.onclick = () => selectOrgan(index);
+      listEl.appendChild(btn);
+    });
+    selectOrgan(0);
+  }
+
+  function selectOrgan(idx) {
+    currentOrganIdx = idx;
+    const chips = document.querySelectorAll(".organ-chip");
+    chips.forEach((b, i) => {
+      b.classList.toggle("active", i === idx);
+      if (i === idx) {
+        b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+
+    const data = organsData[idx];
+    const detailEl = document.getElementById("organDetail");
+    detailEl.innerHTML = `
+      <div class="organ-nav-row">
+        <span class="organ-tag">Hava Yolculuğu • ${data.step} / ${organsData.length}</span>
+        <div class="mini-arrows">
+          <button class="mini-arrow-btn" onclick="selectOrgan(${idx - 1})" ${idx === 0 ? "disabled" : ""} aria-label="Önceki">‹</button>
+          <button class="mini-arrow-btn" onclick="selectOrgan(${idx + 1})" ${idx === organsData.length - 1 ? "disabled" : ""} aria-label="Sonraki">›</button>
+        </div>
+      </div>
+      <h3>${data.name}</h3>
+      <div class="organ-subtitle">${data.role}</div>
+      <ul>
+        ${data.points.map(p => `<li>${p}</li>`).join("")}
+      </ul>
+    `;
+  }
+
+  function openTab(tabId, btnEl) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btnEl.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const breathData = {
+    inhale: [
+      { title: "Diyafram Kası", desc: "Diyafram kası kasılır ve düzleşir; aşağı doğru hareket ederek karın boşluğuna baskı yapar." },
+      { title: "Kaburga Kasları", desc: "Kaburgalar arası kaslar kasılır; kaburga uçları yukarı ve dışa doğru yükselir." },
+      { title: "Göğüs Kafesi Hacmi", desc: "Göğüs kafesi genişler ve göğüs boşluğunun iç hacmi artar." },
+      { title: "Akciğerlerin Durumu", desc: "Akciğerler genişler, iç basıncı dış ortam basıncından düşük hale gelir ve dışarıdaki hava akciğerlere dolar." }
+    ],
+    exhale: [
+      { title: "Diyafram Kası", desc: "Diyafram kası gevşer ve eski kubbe şeklini alarak yukarı doğru yükselir." },
+      { title: "Kaburga Kasları", desc: "Kaburgalar arası kaslar gevşer; kaburga uçları aşağı ve içe doğru iner." },
+      { title: "Göğüs Kafesi Hacmi", desc: "Göğüs kafesi daralır ve göğüs boşluğunun iç hacmi azalır." },
+      { title: "Akciğerlerin Durumu", desc: "Akciğerler sıkışarak daralır, iç basıncı artar ve içerideki hava solunum yollarıyla dışarı verilir." }
+    ]
+  };
+
+  function setBreath(mode) {
+    const btnIn = document.getElementById("btnInhale");
+    const btnEx = document.getElementById("btnExhale");
+    btnIn.className = "sim-btn" + (mode === "inhale" ? " active-inhale" : "");
+    btnEx.className = "sim-btn" + (mode === "exhale" ? " active-exhale" : "");
+    
+    const container = document.getElementById("breathSvgContainer");
+    container.classList.remove("inhale", "exhale");
+    container.classList.add(mode);
+
+    document.getElementById("arrowsIn").setAttribute("opacity", mode === "inhale" ? "1" : "0");
+    document.getElementById("arrowsOut").setAttribute("opacity", mode === "exhale" ? "1" : "0");
+
+    document.getElementById("diaphragmSvg").setAttribute("d", mode === "inhale" ? "M 48 218 Q 140 222 232 218" : "M 48 218 Q 140 182 232 218");
+    document.getElementById("diaphragmLabel").textContent = mode === "inhale" ? "Diyafram: Kasılır ve Düzleşir" : "Diyafram: Gevşer ve Kubbeleşir";
+
+    const cardsEl = document.getElementById("breathCards");
+    cardsEl.innerHTML = breathData[mode].map(item => `
+      <div class="breath-item-card">
+        <div class="breath-item-title">${item.title}</div>
+        <div class="breath-item-desc">${item.desc}</div>
+      </div>
+    `).join("");
+  }
+
+  renderOrgans();
+  setBreath("inhale");
+</script>
+</body>
+</html>
